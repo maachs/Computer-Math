@@ -1,12 +1,12 @@
-# Стационарная теплопроводность и тепловая надпись «РТ»
+# Проект №1. Бонус: стационарная теплопроводность и тепловая надпись «РТ»
 
-Лабораторная №3: уравнение Лапласа в квадрате и распределение температуры
+Уравнение Лапласа в квадрате и распределение температуры
 в комнате с обогревателями и окнами, образующее надпись «РТ».
 
 ## Запуск
 
 Откройте [lab.ipynb](lab.ipynb) и выполните **Restart Kernel and Run All Cells**.
-Установка зависимостей описана в [корневом README](../README.md).
+Установка зависимостей описана в [корневом README](../../../README.md).
 Обе задачи полностью находятся в этой тетради.
 
 ## Параметры
@@ -51,10 +51,10 @@
 
 ## Презентация и анимация
 
-[Презентация в PDF](../output/pdf/thermal_letters.pdf): 24 слайда о методах,
+[Презентация в PDF](../pdf/thermal_letters.pdf): 24 слайда о методах,
 сходимости и погрешностях со всеми 11 графиками тетради.
 
-[GIF установления температуры](../output/gif/thermal_letters.gif): нагрев комнаты
+[GIF установления температуры](../output/thermal_letters.gif): нагрев комнаты
 с начальной температурой свободных узлов 18 °C. Температуры стен, окон и полос
 фиксированы. Условная теплоёмкость слоя 1000 Дж/(м²·К) задаёт время на кадрах.
 Анимацию открывайте отдельным файлом, PDF содержит только статичные кадры.
@@ -62,13 +62,13 @@
 Для повторной сборки выполните из корня репозитория:
 
 ```bash
-python -m pip install -r thermal_letters/materials/requirements_artifacts.txt
-python thermal_letters/materials/prepare_artifacts.py
-python thermal_letters/materials/build_presentation.py
+python -m pip install -r group_proj_1/bonus/thermal_letters/materials/requirements_artifacts.txt
+python group_proj_1/bonus/thermal_letters/materials/prepare_artifacts.py --output group_proj_1/bonus/output/thermal_letters.gif
+python group_proj_1/bonus/thermal_letters/materials/build_presentation.py --output group_proj_1/bonus/pdf/thermal_letters.pdf
 ```
 
-Промежуточные графики записываются в `tmp/pdfs/thermal_letters/assets/`,
-готовые PDF и GIF — в `output/`. Сборщик PDF по умолчанию использует шрифты
+Промежуточные графики записываются в `group_proj_1/bonus/tmp/pdfs/thermal_letters/assets/`,
+готовый GIF — в `group_proj_1/bonus/output/`, PDF — в `group_proj_1/bonus/pdf/`. Сборщик PDF по умолчанию использует шрифты
 Arial из `C:/Windows/Fonts`; для другой системы задайте `--font-directory`
 с файлами `arial.ttf`, `arialbd.ttf`, `ariali.ttf`.
 
