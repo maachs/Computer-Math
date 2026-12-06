@@ -38,7 +38,22 @@
 - система Робертсона: неявный метод за 23 шага против 49 тысяч у РК4;
 - выводы.
 
+## Optional task 3 — Gear methods in Nordsieck form
+
+Section 5.1 of [the notebook](lab.ipynb) runs orders 1–4 on the same five
+uniform grids as the ordinary Gear methods. The table reports the error against
+the reference, the maximum difference between representations and any failed
+steps. A plot shows both concentrations near the burst for order 4.
+
+In the notebook, use `integrate(problem, "ФДН 4", h, representation="nordsieck")`.
+Choose a positive fixed step that divides the interval. [The implementation](nordsieck.py)
+starts from the same Radau IIA history as ordinary Gear, shifts the local
+polynomial by one step, and uses Newton to correct all its coefficients.
+The algebraic BDF formula is identical in both representations. Their Newton
+starting values differ: the Nordsieck solver uses the predicted state.
+
 ## Презентация
 
-[presentation.pptx](presentation.pptx) — 9 слайдов PowerPoint: постановка, особенности задачи, методы и их устойчивость,
-сравнение на постоянном шаге, сходимость, интегральные кривые, расчёт после вспышки, переменный шаг и Робертсон.
+[Ten-minute presentation](presentation.pptx) covers the physical model and Runge-Kutta methods
+(slides 1-5), Gear methods (6-8), and the Nordsieck representation and conclusions (9-11).
+Each speaker has 3 minutes 20 seconds.
