@@ -38,22 +38,19 @@
 - система Робертсона: неявный метод за 23 шага против 49 тысяч у РК4;
 - выводы.
 
-## Optional task 3 — Gear methods in Nordsieck form
+## Методы Гира в представлении Нордсика (задание 3*)
 
-Section 5.1 of [the notebook](lab.ipynb) runs orders 1–4 on the same five
-uniform grids as the ordinary Gear methods. The table reports the error against
-the reference, the maximum difference between representations and any failed
-steps. A plot shows both concentrations near the burst for order 4.
+В разделе 5.1 [тетради](lab.ipynb) сравниваем две записи методов Гира 1–4 порядков на пяти сетках.
+В обычной записи храним предыдущие значения концентраций, в представлении Нордсика — коэффициенты
+локального полинома. Первые шаги в обоих случаях даёт Радо IIA. Формула Гира одна и та же,
+но в обычной записи Ньютон начинает с предыдущего значения, а в форме Нордсика — с прогноза полинома.
 
-In the notebook, use `integrate(problem, "ФДН 4", h, representation="nordsieck")`.
-Choose a positive fixed step that divides the interval. [The implementation](nordsieck.py)
-starts from the same Radau IIA history as ordinary Gear, shifts the local
-polynomial by one step, and uses Newton to correct all its coefficients.
-The algebraic BDF formula is identical in both representations. Their Newton
-starting values differ: the Nordsieck solver uses the predicted state.
+[nordsieck.py](nordsieck.py) — сдвиг полинома и поправка его коэффициентов. В тетради для ФДН 4
+используем `integrate(problem, "ФДН 4", h, representation="nordsieck")`; шаг положительный,
+постоянный и укладывается в отрезок целое число раз. В таблице приведены ошибка относительно эталона,
+расхождение с обычной ФДН и время остановки при отказе шага. На графике — обе концентрации вблизи пика.
 
 ## Презентация
 
-[Ten-minute presentation](presentation.pptx) covers the physical model and Runge-Kutta methods
-(slides 1-5), Gear methods (6-8), and the Nordsieck representation and conclusions (9-11).
-Each speaker has 3 minutes 20 seconds.
+[presentation.pptx](presentation.pptx) — 11 слайдов на 10 минут. Слайды 1–5 — постановка задачи и методы
+Рунге–Кутты, 6–8 — методы Гира, 9–11 — представление Нордсика и выводы. На каждую часть отведено 3 мин 20 с.
